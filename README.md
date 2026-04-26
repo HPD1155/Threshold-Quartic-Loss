@@ -10,24 +10,24 @@ L(y, \hat{y}) =
 \end{cases}
 $$
 
-This repository introduces **T-Quartic**, a loss function geometry designed to solve the precision-stability trade-off in binary classification. By combining a **Logarithmic-Quartic Escarpment** for outlier robustness with a **Sharp Exponential Stage** for high-precision convergence, T-Quartic outperforms standard Binary Cross-Entropy (BCE) in noisy environments and clinical diagnostics.
+This repository introduces **T-Quartic**, a loss function geometry designed to solve the precision-stability trade-off in binary classification. By combining a **Logarithmic-Quartic Stage** for outlier robustness with a **Sharp Exponential Stage** for high-precision convergence, T-Quartic outperforms standard Binary Cross-Entropy (BCE) in noisy environments and clinical diagnostics.
 
 ---
 
 ### **Core Features**
 
-* **Dual-Stage Gradient Geometry:** Transitions from a robust "stability stage" (handling large errors) to a high-pressure "precision stage" (handling small errors).
-* **Vanishing Gradient Mitigation:** Maintains gradient pressure as the model approaches $0$ error, preventing the "stalling" common in BCE.
-* **Outlier Resilience:** Uses a non-convex escarpment to dampen the influence of incorrectly labeled data and stochastic noise.
+* **Dual-Stage Gradient Geometry:** Transitions from a robust "stability stage" (handling large errors) to a high pressure "precision stage" (handling small errors).
+* **Vanishing Gradient Mitigation:** Maintains pressure on the gradient as the model approaches $0$ error, preventing the "stalling" common in BCE.
+* **Outlier Resilience:** Uses a non-convex escarpment to dampen the influence of incorrectly labeled data and noise.
 
 ---
 
 ### **Repository Structure**
 
-* `T-Quartic-Loss.ipynb`: The primary research notebook containing the mathematical derivation and LaTeX proofs.
+* `T-Quartic-Loss.ipynb`: The notebook containing the mathematical explanations and results of experiments.
 * **Benchmarks:**
-    * **Synthetic Stress Tests:** Evaluations on the "Moons" dataset under varying noise ($2\%$ to $10\%$) and sample sizes (up to $25k$).
-    * **Clinical Data Benchmark:** A real-world application using the Wisconsin Breast Cancer dataset, demonstrating superior generalization over BCE.
+    * **Synthetic Benchmark:** Evaluations on the "Moons" dataset under varying noise ($2\%$ to $10\%$) and sample sizes (up to $25k$).
+    * **Clinical Benchmark:** A real-world application using the Wisconsin Breast Cancer dataset, demonstrating superior generalization over BCE.
 
 ---
 
